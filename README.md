@@ -99,3 +99,24 @@ failure-penalized Brier alongside them.
 Ollama runs at temperature zero and applies a JSON schema to the final
 forecast only. See the [local smoke test](results/ollama-qwen/README.md)
 for a recorded comparison, including the initial parsing failures.
+
+### Confidence intervals for a completed experiment
+
+```sh
+python scripts/intervals.py local.jsonl --draws 10000 --seed 707 > intervals.json
+```
+
+The analysis resamples case indices with replacement, keeping the arms
+together. It recomputes each metric and each signed pairwise difference
+on every draw. The 2.5th and 97.5th percentiles give pointwise 95% bootstrap
+intervals. The analysis seed controls resampling only. The JSON includes
+the original summary, sample size and number of positive cases.
+
+Accuracy, Brier and ten-bin expected calibration error (ECE) use each
+arm's valid predictions. If coverage differs, their differences can reflect
+which cases succeeded. Time and combined input/output tokens are means over
+all attempts. Missing usage suppresses token estimates. Intervals are null
+if any draw lacks a defined value. Small samples and sparsely filled bins
+can make ECE estimates and bootstrap intervals unreliable.
+
+See the [100-case Ollama comparison](results/ollama-100/README.md).

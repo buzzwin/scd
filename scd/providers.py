@@ -6,6 +6,7 @@ import re
 from decimal import Decimal
 
 from .metering import Completion
+from .runtime import ROLES
 
 
 def rate(name):
@@ -63,9 +64,21 @@ class OpenAI(Provider):
 
 class Ollama(Provider):
     def chat(self, messages, limit):
+        body = dict(model=self.model, messages=messages, stream=False,
+                    options={"num_predict": limit, "temperature": 0})
+        # Only the integration stage produces a forecast. Leave notes free-form.
+        if messages[0]["content"].endswith(ROLES["integration"]):
+            body["format"] = {
+                "type": "object",
+                "properties": {
+                    "probability": {"type": "number", "minimum": 0, "maximum": 1},
+                    "rationale": {"type": "string"},
+                },
+                "required": ["probability", "rationale"],
+                "additionalProperties": False,
+            }
         data = self.post(http.client.HTTPConnection("127.0.0.1", 11434, timeout=120),
-                         "/api/chat", dict(model=self.model, messages=messages,
-                                            stream=False, options={"num_predict": limit}), {})
+                         "/api/chat", body, {})
         if data.get("done") is not True:
             raise ValueError("Incomplete response")
         return data, data["message"]["content"], data["prompt_eval_count"], data["eval_count"]

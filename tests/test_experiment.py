@@ -56,7 +56,12 @@ class Experiments(unittest.TestCase):
         calls = post.call_args_list
         for group in (calls[:1], calls[1:5], calls[5:]):
             self.assertEqual(sum(c.args[2]["options"]["num_predict"] for c in group), 1400)
+            self.assertTrue(all("format" not in c.args[2] for c in group[:-1]))
+            schema = group[-1].args[2]["format"]
+            self.assertEqual(schema["required"], ["probability", "rationale"])
+            self.assertEqual(schema["properties"]["probability"]["type"], "number")
             for call in group:
+                self.assertEqual(call.args[2]["options"]["temperature"], 0)
                 self.assertEqual(call.args[3], {})
                 context = json.loads(call.args[2]["messages"][1]["content"])
                 self.assertEqual(context["evidence"], "private")

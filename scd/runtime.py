@@ -14,7 +14,7 @@ ROLES = {
     "detachment": "Challenge the preferred explanation. Identify evidence against it.",
     "intuition": "Generate alternative causal hypotheses. Mark unsupported associations.",
     "reflection": "Check hypotheses against evidence; identify missing information.",
-    "integration": "Synthesize a calibrated probability. Return JSON with probability (0-1) and rationale (string).",
+    "integration": "Synthesize a calibrated probability. Return only a JSON object with probability (number 0-1) and rationale (one short sentence, at most 20 words).",
 }
 PLANS = {
     "single": ("integration",),

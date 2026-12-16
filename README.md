@@ -95,3 +95,7 @@ ECE weights absolute differences between mean probability and observed
 frequency by bin share across ten equal-width bins (1 lands in the last).
 These metrics use valid forecasts only. Check coverage, failure counts and
 failure-penalized Brier alongside them.
+
+Ollama runs at temperature zero and applies a JSON schema to the final
+forecast only. See the [local smoke test](results/ollama-qwen/README.md)
+for a recorded comparison, including the initial parsing failures.

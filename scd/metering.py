@@ -86,15 +86,18 @@ def run_metered(model: UsageModel, arm: str, evidence: str, meter: AgentMeter,
     return Attempt(forecast, task.record, calls_started == calls_recorded, error_type)
 
 
-def compare(model: UsageModel, cases, meter: AgentMeter, budget: int = 1400):
+def compare(model: UsageModel, cases, meter: AgentMeter, budget: int = 1400, *, on_attempt=None):
     """Evaluate all arms against identical evidence, independently of labels."""
     rows = {arm: [] for arm in PLANS}
-    for evidence, outcome in cases:
+    for index, (evidence, outcome) in enumerate(cases):
         if type(outcome) is not int or outcome not in (0, 1):
             raise ValueError("outcome must be a binary integer")
         trace_id = uuid4().hex
         for arm in PLANS:
-            rows[arm].append((run_metered(model, arm, evidence, meter, budget, trace_id), outcome))
+            attempt = run_metered(model, arm, evidence, meter, budget, trace_id)
+            rows[arm].append((attempt, outcome))
+            if on_attempt is not None:
+                on_attempt(index, arm, attempt, outcome)
     report = {}
     for arm, attempts in rows.items():
         valid = [(a.forecast.probability, y) for a, y in attempts if a.forecast is not None]
@@ -102,7 +105,13 @@ def compare(model: UsageModel, cases, meter: AgentMeter, budget: int = 1400):
         metrics = aggregate(a.record for a, _ in attempts).to_dict()
         n = len(attempts)
         squared_error = sum((p-y)**2 for p, y in valid)
+        bins = [[] for _ in range(10)]
+        for p, y in valid:
+            bins[min(int(p * 10), 9)].append(p - y)
         report[arm] = {
+            "accuracy_valid": sum((p >= .5) == y for p, y in valid)/len(valid) if valid else None,
+            "ece_10_valid": sum(abs(sum(b)) for b in bins)/len(valid) if valid else None,
+            "failures": n - len(valid),
             "agentmeter": metrics,
             "usage_complete": complete,
             "forecast_coverage": len(valid)/n if n else None,

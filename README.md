@@ -15,7 +15,7 @@ python -m unittest discover -s tests -v
 
 No API key or third-party dependencies are needed for the synthetic smoke benchmark. It uses hand-coded forecast rules, not LLMs, and does not demonstrate performance on actual banking data.
 
-For an actual language-model comparison, provide a model adapter implementing the interface in `scd/runtime.py`. The runtime supports a single forecast, a conventional research/review pipeline, and SCD roles. All arms share identical evidence and an output-token allowance; actual input/output tokens and latency should be recorded by the adapter. Equal output allowances are not equal total compute.
+Use `python -m scd.experiment` for language-model comparisons. The runtime supports a single forecast, a conventional research/review pipeline, and SCD roles. All arms share identical evidence and an output-token allowance; actual input/output tokens and latency should be recorded by the adapter. Equal output allowances are not equal total compute.
 
 See [research protocol](docs/RESEARCH.md) and [architecture](docs/ARCHITECTURE.md).
 
@@ -38,4 +38,60 @@ python -m scd.metered_demo --cases 10 --jsonl /tmp/scd-meter.jsonl
 python -m unittest discover -s tests -v
 ```
 
-The metered demo uses fixed artificial usage and charges; no LLM keys, provider calls, or real spending are involved. For live usage implement `UsageModel.complete` in `scd/metering.py` using provider-reported token counts and explicit USD costs. No live provider adapter is included yet. See [metering details](docs/METERING.md).
+The metered demo uses fixed artificial usage and charges; no LLM keys, provider calls, or real spending are involved. See [metering details](docs/METERING.md).
+
+## Paired model experiments
+
+Install requirements-metering.txt as above. Set environment variables from
+[.env.example](.env.example) in your shell or secret manager. The CLI does
+not load files automatically. Never commit secrets or put keys in command
+arguments. For a locally installed Ollama model with zero incremental API
+fees, an example is
+
+```sh
+export SCD_MODEL=llama3.2
+export SCD_INPUT_USD_PER_M=0 SCD_OUTPUT_USD_PER_M=0
+python -m scd.experiment --provider ollama --cases 2 --seed 707 --budget 1400 --output local.jsonl
+```
+
+For OpenAI, set OPENAI_API_KEY privately, change SCD_MODEL to a Chat
+Completions model and replace **both** rates with applicable USD prices per
+million tokens before running with `--provider openai` and a new output path.
+OpenAI sends evidence and stage outputs off-machine and can incur charges.
+Use only approved data. Ollama targets 127.0.0.1 port 11434. Choose a local
+model for private runs. Each case makes up to 12 requests with a 120-second
+socket timeout and no retries.
+
+Costs are estimates using provider input and output counts times flat rates
+divided by one million. They exclude caching discounts, tier changes and
+hardware costs. Missing counters fail the attempt. When usage is incomplete,
+AgentMeter totals and ratios reflect known charges only. Use the top-level
+cost per valid forecast, which includes failed attempts and is null when
+usage is missing or no forecasts succeeded.
+
+Replace `--cases 2` with `--input sealed.jsonl` for one case per line like
+
+```json
+{"evidence":"12:00 UTC, payment errors rose from 1% to 4%","outcome":1}
+```
+
+Supply only pre-cutoff observations. Outcome 1 means an outage within the
+next 15 minutes. Keep labels out of evidence. Without a file, the seed
+controls synthetic data only. Synthetic runs cannot establish real-world
+predictive superiority.
+
+All arms use one configured model and split the same output cap across
+1, 4 and 7 calls respectively. Inputs, actual compute and latency vary.
+Compare recorded usage and check returned model IDs for alias changes.
+Pin model versions and retain the code and ordered dataset for replay.
+Provider sampling can vary across runs.
+
+Each new JSONL starts with configuration and SHA-256 fingerprints of the
+package source and cases. Flushed attempt rows include zero-based case index,
+label, probability or failure, and AgentMeter traces with timings. Protect
+these files as sensitive. A final summary marks completion. Accuracy uses
+p >= 0.5 for positive predictions. Brier averages squared probability error.
+ECE weights absolute differences between mean probability and observed
+frequency by bin share across ten equal-width bins (1 lands in the last).
+These metrics use valid forecasts only. Check coverage, failure counts and
+failure-penalized Brier alongside them.

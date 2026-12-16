@@ -1,0 +1,2 @@
+# AgentMeter optional integration, official package maintained by buzzwin.
+buzzwin-agent-meter==0.2.0

@@ -27,3 +27,15 @@ See [research protocol](docs/RESEARCH.md) and [architecture](docs/ARCHITECTURE.m
 - V0.4: optional consent-based human comparison using matched tasks.
 
 Apache-2.0 license.
+
+## AgentMeter integration
+
+SCD now integrates [AgentMeter](https://github.com/buzzwin/agentmeter) directly, with one task per forecast and shared trace IDs across competing arms. It records model calls, tokens, measured or estimated costs (basis tagged in event names), latency and completion/failure. A well-formed forecast is a completed task, not proof of prediction accuracy.
+
+```sh
+python -m pip install -r requirements-metering.txt
+python -m scd.metered_demo --cases 10 --jsonl /tmp/scd-meter.jsonl
+python -m unittest discover -s tests -v
+```
+
+The metered demo uses fixed artificial usage and charges; no LLM keys, provider calls, or real spending are involved. For live usage implement `UsageModel.complete` in `scd/metering.py` using provider-reported token counts and explicit USD costs. No live provider adapter is included yet. See [metering details](docs/METERING.md).

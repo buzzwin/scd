@@ -6,7 +6,7 @@ from time import perf_counter
 from uuid import uuid4
 
 from agentmeter import AgentMeter, TaskRecord, aggregate
-from .runtime import Forecast, PLANS, run
+from .runtime import Forecast, PLANS, limits, run
 
 
 @dataclass(frozen=True)
@@ -47,7 +47,7 @@ def run_metered(model: UsageModel, arm: str, evidence: str, meter: AgentMeter,
     """One metered forecast. Successful means well-formed, not necessarily correct."""
     if meter.currency != "USD":
         raise ValueError("SCD completion prices are in USD")
-    roles = PLANS[arm]
+    roles = tuple(limits(arm, budget))
     task = meter.task(f"scd.{arm}", trace_id=trace_id or uuid4().hex)
     calls_started = calls_recorded = 0
     forecast = None
@@ -86,14 +86,14 @@ def run_metered(model: UsageModel, arm: str, evidence: str, meter: AgentMeter,
     return Attempt(forecast, task.record, calls_started == calls_recorded, error_type)
 
 
-def compare(model: UsageModel, cases, meter: AgentMeter, budget: int = 1400, *, on_attempt=None):
+def compare(model: UsageModel, cases, meter: AgentMeter, budget: int = 1400, *, on_attempt=None, plans=PLANS):
     """Evaluate all arms against identical evidence, independently of labels."""
-    rows = {arm: [] for arm in PLANS}
+    rows = {arm: [] for arm in plans}
     for index, (evidence, outcome) in enumerate(cases):
         if type(outcome) is not int or outcome not in (0, 1):
             raise ValueError("outcome must be a binary integer")
         trace_id = uuid4().hex
-        for arm in PLANS:
+        for arm in plans:
             attempt = run_metered(model, arm, evidence, meter, budget, trace_id)
             rows[arm].append((attempt, outcome))
             if on_attempt is not None:

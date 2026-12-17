@@ -72,6 +72,16 @@ def analyze(lines, draws=10000, seed=707):
         raise ValueError("Positive draw count required")
     config, cases, summary = read_run(lines)
     arms = list(config["plans"])
+    results = bootstrap(cases, arms, draws, seed)
+    common = [case for case in cases if all(r["probability"] is not None for r in case.values())]
+    shared = {arm: scores([case[arm] for case in common]) for arm in arms} if common else {}
+    return dict(common_valid_cases=len(common), common_valid_scores=shared,
+                run_id=config["run_id"], cases=len(cases), draws=draws, seed=seed,
+                positives=sum(case[arms[0]]["outcome"] for case in cases),
+                method="paired case percentile bootstrap", results=results, summary=summary)
+
+
+def bootstrap(cases, arms, draws, seed):
     point = estimates(cases, arms)
     rng = random.Random(seed)
     samples = defaultdict(list)
@@ -89,12 +99,7 @@ def analyze(lines, draws=10000, seed=707):
             ordered = sorted(samples[name, key])
             bounds = [percentile(ordered, q) for q in (.025, .975)] if len(ordered) == draws else None
             results[name][key] = {"estimate": value, "ci95": bounds}
-    common = [case for case in cases if all(r["probability"] is not None for r in case.values())]
-    shared = {arm: scores([case[arm] for case in common]) for arm in arms} if common else {}
-    return dict(common_valid_cases=len(common), common_valid_scores=shared,
-                run_id=config["run_id"], cases=len(cases), draws=draws, seed=seed,
-                positives=sum(case[arms[0]]["outcome"] for case in cases),
-                method="paired case percentile bootstrap", results=results, summary=summary)
+    return results
 
 
 if __name__ == "__main__":

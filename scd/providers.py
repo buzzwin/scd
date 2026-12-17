@@ -6,7 +6,7 @@ import re
 from decimal import Decimal
 
 from .metering import Completion
-from .runtime import ROLES
+from .runtime import READOUT
 
 
 def rate(name):
@@ -66,8 +66,8 @@ class Ollama(Provider):
     def chat(self, messages, limit):
         body = dict(model=self.model, messages=messages, stream=False,
                     options={"num_predict": limit, "temperature": 0})
-        # Only the integration stage produces a forecast. Leave notes free-form.
-        if messages[0]["content"].endswith(ROLES["integration"]):
+        # Only the final stage produces a forecast. Leave notes free-form.
+        if messages[0]["content"].endswith(READOUT):
             body["format"] = {
                 "type": "object",
                 "properties": {

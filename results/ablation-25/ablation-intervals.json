@@ -1,0 +1,1723 @@
+{
+  "common_valid_cases": 23,
+  "common_valid_scores": {
+    "scd": {
+      "accuracy": 0.6086956521739131,
+      "brier": 0.3183121995652174,
+      "ece_10": 0.3043608695652174,
+      "tokens_per_attempt": 4375.913043478261,
+      "seconds_per_attempt": 4.995097206642284
+    },
+    "without_observer": {
+      "accuracy": 0.34782608695652173,
+      "brier": 0.32820645260869563,
+      "ece_10": 0.3830304347826087,
+      "tokens_per_attempt": 3189.086956521739,
+      "seconds_per_attempt": 3.206954181113321
+    },
+    "without_attention": {
+      "accuracy": 0.5217391304347826,
+      "brier": 0.2855409130434783,
+      "ece_10": 0.3021304347826087,
+      "tokens_per_attempt": 3869.1304347826085,
+      "seconds_per_attempt": 4.989679308010913
+    },
+    "without_stillness": {
+      "accuracy": 0.5217391304347826,
+      "brier": 0.3414081847826087,
+      "ece_10": 0.36954347826086964,
+      "tokens_per_attempt": 3801.3478260869565,
+      "seconds_per_attempt": 4.596335119577935
+    },
+    "without_detachment": {
+      "accuracy": 0.5652173913043478,
+      "brier": 0.2705725933601739,
+      "ece_10": 0.2153381739130435,
+      "tokens_per_attempt": 3382.8695652173915,
+      "seconds_per_attempt": 2.9855578551575057
+    },
+    "without_intuition": {
+      "accuracy": 0.5217391304347826,
+      "brier": 0.3551876234782609,
+      "ece_10": 0.34387826086956524,
+      "tokens_per_attempt": 3569.391304347826,
+      "seconds_per_attempt": 3.705510161240059
+    },
+    "without_reflection": {
+      "accuracy": 0.5217391304347826,
+      "brier": 0.3531807973913043,
+      "ece_10": 0.32400869565217394,
+      "tokens_per_attempt": 3588.782608695652,
+      "seconds_per_attempt": 3.7429422355034268
+    },
+    "without_integration": {
+      "accuracy": 0.5217391304347826,
+      "brier": 0.3551818239130435,
+      "ece_10": 0.3438739130434783,
+      "tokens_per_attempt": 3593.0,
+      "seconds_per_attempt": 3.866507976407023
+    }
+  },
+  "run_id": "196a3ba99325438c8cf5170d2d284f39",
+  "cases": 25,
+  "draws": 10000,
+  "seed": 707,
+  "positives": 7,
+  "method": "paired case percentile bootstrap",
+  "results": {
+    "scd": {
+      "accuracy": {
+        "estimate": 0.6,
+        "ci95": [
+          0.4,
+          0.8
+        ]
+      },
+      "brier": {
+        "estimate": 0.3081928636,
+        "ci95": [
+          0.18612915018999998,
+          0.4430282099999999
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.28705200000000003,
+        "ci95": [
+          0.17277120000000004,
+          0.48798769999999997
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 4405.4,
+        "ci95": [
+          4306.878,
+          4510.241
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 5.09869292347692,
+        "ci95": [
+          4.757200365052325,
+          5.486247818947071
+        ]
+      }
+    },
+    "without_observer": {
+      "accuracy": {
+        "estimate": 0.32,
+        "ci95": [
+          0.16,
+          0.52
+        ]
+      },
+      "brier": {
+        "estimate": 0.32933403400000005,
+        "ci95": [
+          0.2354691852,
+          0.42398335961
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.39918,
+        "ci95": [
+          0.2678019,
+          0.5621634
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 3201.44,
+        "ci95": [
+          3161.918,
+          3240.2019999999998
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 3.247567038256675,
+        "ci95": [
+          3.088688862784533,
+          3.403399034567643
+        ]
+      }
+    },
+    "without_attention": {
+      "accuracy": {
+        "estimate": 0.5,
+        "ci95": [
+          0.30434782608695654,
+          0.7083333333333334
+        ]
+      },
+      "brier": {
+        "estimate": 0.2872284166666667,
+        "ci95": [
+          0.18036061195652175,
+          0.40535752858333335
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.31333333333333335,
+        "ci95": [
+          0.17099886363636366,
+          0.4832002083333333
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 3868.92,
+        "ci95": [
+          3781.478,
+          3961.443
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 4.971145696695894,
+        "ci95": [
+          4.643681710585486,
+          5.330562713600462
+        ]
+      }
+    },
+    "without_stillness": {
+      "accuracy": {
+        "estimate": 0.52,
+        "ci95": [
+          0.32,
+          0.72
+        ]
+      },
+      "brier": {
+        "estimate": 0.32944117,
+        "ci95": [
+          0.20965617700000003,
+          0.4575785869999999
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.37242000000000003,
+        "ci95": [
+          0.21843750000000003,
+          0.5371644999999999
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 3801.64,
+        "ci95": [
+          3687.92,
+          3919.002
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 4.570317033333704,
+        "ci95": [
+          4.121169919107342,
+          5.0421734941178
+        ]
+      }
+    },
+    "without_detachment": {
+      "accuracy": {
+        "estimate": 0.56,
+        "ci95": [
+          0.36,
+          0.76
+        ]
+      },
+      "brier": {
+        "estimate": 0.26427242589136,
+        "ci95": [
+          0.16817338901408,
+          0.3645359987999999
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.23055112,
+        "ci95": [
+          0.12799348400000002,
+          0.41940925599999984
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 3393.52,
+        "ci95": [
+          3307.638,
+          3486.802
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 3.0094982800260186,
+        "ci95": [
+          2.7449238142706456,
+          3.3142350745019504
+        ]
+      }
+    },
+    "without_intuition": {
+      "accuracy": {
+        "estimate": 0.52,
+        "ci95": [
+          0.32,
+          0.72
+        ]
+      },
+      "brier": {
+        "estimate": 0.3421182536,
+        "ci95": [
+          0.21703927735,
+          0.47503480976
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.348808,
+        "ci95": [
+          0.2109393,
+          0.5361093
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 3588.72,
+        "ci95": [
+          3507.318,
+          3675.5679999999998
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 3.7762611150182783,
+        "ci95": [
+          3.513234332752647,
+          4.073703118112636
+        ]
+      }
+    },
+    "without_reflection": {
+      "accuracy": {
+        "estimate": 0.52,
+        "ci95": [
+          0.32,
+          0.72
+        ]
+      },
+      "brier": {
+        "estimate": 0.3402719736,
+        "ci95": [
+          0.21500314428,
+          0.4732591561000001
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.33052800000000004,
+        "ci95": [
+          0.19718759999999996,
+          0.5264077999999999
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 3606.84,
+        "ci95": [
+          3526.999,
+          3689.601
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 3.8186321666650476,
+        "ci95": [
+          3.5568178371551915,
+          4.104710051928413
+        ]
+      }
+    },
+    "without_integration": {
+      "accuracy": {
+        "estimate": 0.5416666666666666,
+        "ci95": [
+          0.34782608695652173,
+          0.7391304347826086
+        ]
+      },
+      "brier": {
+        "estimate": 0.34278258125000005,
+        "ci95": [
+          0.21224177162291666,
+          0.47888392674999997
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.3395458333333334,
+        "ci95": [
+          0.20629013478260871,
+          0.5401404347826085
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 3610.48,
+        "ci95": [
+          3530.879,
+          3693.04
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 3.948493994940072,
+        "ci95": [
+          3.6674008765218313,
+          4.25824879941321
+        ]
+      }
+    },
+    "scd minus without_observer": {
+      "accuracy": {
+        "estimate": 0.27999999999999997,
+        "ci95": [
+          0.03999999999999998,
+          0.52
+        ]
+      },
+      "brier": {
+        "estimate": -0.021141170400000076,
+        "ci95": [
+          -0.17110157259999995,
+          0.13112226239999997
+        ]
+      },
+      "ece_10": {
+        "estimate": -0.11212799999999995,
+        "ci95": [
+          -0.2652044,
+          0.09106379999999992
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 1203.9599999999996,
+        "ci95": [
+          1100.079,
+          1312.2009999999998
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 1.8511258852202448,
+        "ci95": [
+          1.503642381602432,
+          2.2220234041353693
+        ]
+      }
+    },
+    "scd minus without_attention": {
+      "accuracy": {
+        "estimate": 0.09999999999999998,
+        "ci95": [
+          -0.045217391304347765,
+          0.265
+        ]
+      },
+      "brier": {
+        "estimate": 0.02096444693333327,
+        "ci95": [
+          -0.1255748339647619,
+          0.16303051722499992
+        ]
+      },
+      "ece_10": {
+        "estimate": -0.026281333333333323,
+        "ci95": [
+          -0.15384020000000004,
+          0.1447822
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 536.4799999999996,
+        "ci95": [
+          440.15900000000033,
+          628.0799999999999
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 0.1275472267810258,
+        "ci95": [
+          -0.25921784201730036,
+          0.49508631421159927
+        ]
+      }
+    },
+    "scd minus without_stillness": {
+      "accuracy": {
+        "estimate": 0.07999999999999996,
+        "ci95": [
+          -0.07999999999999996,
+          0.24
+        ]
+      },
+      "brier": {
+        "estimate": -0.021248306400000028,
+        "ci95": [
+          -0.15457787255999997,
+          0.10675755984999996
+        ]
+      },
+      "ece_10": {
+        "estimate": -0.085368,
+        "ci95": [
+          -0.2069295,
+          0.09253659999999994
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 603.7599999999998,
+        "ci95": [
+          501.67999999999984,
+          700.1659999999997
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 0.5283758901432156,
+        "ci95": [
+          0.10734473669645392,
+          0.9231275490035765
+        ]
+      }
+    },
+    "scd minus without_detachment": {
+      "accuracy": {
+        "estimate": 0.039999999999999925,
+        "ci95": [
+          -0.12,
+          0.20000000000000007
+        ]
+      },
+      "brier": {
+        "estimate": 0.04392043770863996,
+        "ci95": [
+          -0.08479155803000002,
+          0.18414376833999596
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.05650088000000003,
+        "ci95": [
+          -0.09661557799999997,
+          0.21425639599999993
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 1011.8799999999997,
+        "ci95": [
+          925.4359999999996,
+          1094.8809999999996
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 2.089194643450901,
+        "ci95": [
+          1.7175180945373139,
+          2.4525414883196355
+        ]
+      }
+    },
+    "scd minus without_intuition": {
+      "accuracy": {
+        "estimate": 0.07999999999999996,
+        "ci95": [
+          0.0,
+          0.2
+        ]
+      },
+      "brier": {
+        "estimate": -0.03392539,
+        "ci95": [
+          -0.09112616100000004,
+          0.0011741999999999586
+        ]
+      },
+      "ece_10": {
+        "estimate": -0.06175599999999998,
+        "ci95": [
+          -0.14484010000000003,
+          0.026688999999999977
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 816.6799999999998,
+        "ci95": [
+          756.1589999999999,
+          870.923
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 1.3224318084586413,
+        "ci95": [
+          1.0845247542709116,
+          1.55528256983636
+        ]
+      }
+    },
+    "scd minus without_reflection": {
+      "accuracy": {
+        "estimate": 0.07999999999999996,
+        "ci95": [
+          0.0,
+          0.2
+        ]
+      },
+      "brier": {
+        "estimate": -0.03207911000000002,
+        "ci95": [
+          -0.08995196100000005,
+          0.002664600000000017
+        ]
+      },
+      "ece_10": {
+        "estimate": -0.043476000000000015,
+        "ci95": [
+          -0.1282752,
+          0.03617999999999999
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 798.5599999999995,
+        "ci95": [
+          739.48,
+          854.001
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 1.280060756811872,
+        "ci95": [
+          1.0584784896310888,
+          1.494012019218411
+        ]
+      }
+    },
+    "scd minus without_integration": {
+      "accuracy": {
+        "estimate": 0.05833333333333335,
+        "ci95": [
+          -0.05142857142857138,
+          0.19999999999999996
+        ]
+      },
+      "brier": {
+        "estimate": -0.034589717650000074,
+        "ci95": [
+          -0.0936333162430435,
+          0.002413624023750016
+        ]
+      },
+      "ece_10": {
+        "estimate": -0.05249383333333335,
+        "ci95": [
+          -0.14584808571428573,
+          0.03060331363636358
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 794.9199999999996,
+        "ci95": [
+          735.7989999999998,
+          850.4000000000001
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 1.1501989285368475,
+        "ci95": [
+          0.9202431303858756,
+          1.371317660229048
+        ]
+      }
+    },
+    "without_observer minus without_attention": {
+      "accuracy": {
+        "estimate": -0.18,
+        "ci95": [
+          -0.42666666666666664,
+          0.0683333333333333
+        ]
+      },
+      "brier": {
+        "estimate": 0.042105617333333345,
+        "ci95": [
+          -0.09816803176000002,
+          0.17652488664691696
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.08584666666666663,
+        "ci95": [
+          -0.08089185326086956,
+          0.2552169885375494
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": -667.48,
+        "ci95": [
+          -772.8800000000001,
+          -566.517
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": -1.723578658439219,
+        "ci95": [
+          -2.1072949319705367,
+          -1.3596594213654754
+        ]
+      }
+    },
+    "without_observer minus without_stillness": {
+      "accuracy": {
+        "estimate": -0.2,
+        "ci95": [
+          -0.48,
+          0.08000000000000007
+        ]
+      },
+      "brier": {
+        "estimate": -0.00010713599999995216,
+        "ci95": [
+          -0.16972436533000002,
+          0.16486571774999995
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.02675999999999995,
+        "ci95": [
+          -0.16582800000000003,
+          0.23532799999999987
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": -600.1999999999998,
+        "ci95": [
+          -728.7680000000003,
+          -475.51800000000003
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": -1.3227499950770292,
+        "ci95": [
+          -1.8288990808303935,
+          -0.8419514817774763
+        ]
+      }
+    },
+    "without_observer minus without_detachment": {
+      "accuracy": {
+        "estimate": -0.24000000000000005,
+        "ci95": [
+          -0.52,
+          0.07999999999999996
+        ]
+      },
+      "brier": {
+        "estimate": 0.06506160810864003,
+        "ci95": [
+          -0.09481440822000001,
+          0.219707679641356
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.16862887999999998,
+        "ci95": [
+          -0.05302038400000009,
+          0.330032966
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": -192.07999999999993,
+        "ci95": [
+          -296.5620000000004,
+          -96.52000000000042
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 0.2380687582306562,
+        "ci95": [
+          -0.11168197791115383,
+          0.5451106531363912
+        ]
+      }
+    },
+    "without_observer minus without_intuition": {
+      "accuracy": {
+        "estimate": -0.2,
+        "ci95": [
+          -0.48,
+          0.08000000000000002
+        ]
+      },
+      "brier": {
+        "estimate": -0.012784219599999924,
+        "ci95": [
+          -0.17415327646999995,
+          0.14637805885
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.05037199999999997,
+        "ci95": [
+          -0.1460368,
+          0.2257140999999999
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": -387.27999999999975,
+        "ci95": [
+          -485.08399999999995,
+          -295.9940000000001
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": -0.5286940767616035,
+        "ci95": [
+          -0.8678016591165215,
+          -0.22211448226100772
+        ]
+      }
+    },
+    "without_observer minus without_reflection": {
+      "accuracy": {
+        "estimate": -0.2,
+        "ci95": [
+          -0.48,
+          0.08000000000000002
+        ]
+      },
+      "brier": {
+        "estimate": -0.010937939599999946,
+        "ci95": [
+          -0.17366205892999997,
+          0.14932853282999994
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.06865199999999994,
+        "ci95": [
+          -0.13929020000000003,
+          0.24959079999999984
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": -405.4000000000001,
+        "ci95": [
+          -500.4020000000001,
+          -315.8730000000002
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": -0.5710651284083728,
+        "ci95": [
+          -0.9062557105210147,
+          -0.2562312118904664
+        ]
+      }
+    },
+    "without_observer minus without_integration": {
+      "accuracy": {
+        "estimate": -0.22166666666666662,
+        "ci95": [
+          -0.49217391304347824,
+          0.0633333333333333
+        ]
+      },
+      "brier": {
+        "estimate": -0.013448547249999998,
+        "ci95": [
+          -0.17964443041913047,
+          0.15017769216260862
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.0596341666666666,
+        "ci95": [
+          -0.1554361541666667,
+          0.23482449999999994
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": -409.03999999999996,
+        "ci95": [
+          -504.28199999999975,
+          -319.7540000000003
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": -0.7009269566833973,
+        "ci95": [
+          -1.0582936021180358,
+          -0.3669997377533
+        ]
+      }
+    },
+    "without_attention minus without_stillness": {
+      "accuracy": {
+        "estimate": -0.020000000000000018,
+        "ci95": [
+          -0.22166666666666673,
+          0.185
+        ]
+      },
+      "brier": {
+        "estimate": -0.0422127533333333,
+        "ci95": [
+          -0.17755898650000002,
+          0.09268206791485487
+        ]
+      },
+      "ece_10": {
+        "estimate": -0.059086666666666676,
+        "ci95": [
+          -0.2299008043478261,
+          0.10241124999999998
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 67.2800000000002,
+        "ci95": [
+          -0.6409999999998709,
+          136.24000000000024
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 0.4008286633621898,
+        "ci95": [
+          0.10000489725288943,
+          0.6889182611226567
+        ]
+      }
+    },
+    "without_attention minus without_detachment": {
+      "accuracy": {
+        "estimate": -0.06000000000000005,
+        "ci95": [
+          -0.24,
+          0.12
+        ]
+      },
+      "brier": {
+        "estimate": 0.02295599077530669,
+        "ci95": [
+          -0.06301652443882377,
+          0.12587881536104925
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.08278221333333335,
+        "ci95": [
+          -0.07926352000000002,
+          0.16763587933333324
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 475.4000000000001,
+        "ci95": [
+          398.519,
+          554.963
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 1.9616474166698752,
+        "ci95": [
+          1.6250230506528172,
+          2.3075430204165173
+        ]
+      }
+    },
+    "without_attention minus without_intuition": {
+      "accuracy": {
+        "estimate": -0.020000000000000018,
+        "ci95": [
+          -0.18545454545454548,
+          0.14333333333333337
+        ]
+      },
+      "brier": {
+        "estimate": -0.05488983693333327,
+        "ci95": [
+          -0.18750934750000003,
+          0.08220874412527947
+        ]
+      },
+      "ece_10": {
+        "estimate": -0.035474666666666654,
+        "ci95": [
+          -0.17556163586956516,
+          0.08477087499999986
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 280.2000000000003,
+        "ci95": [
+          211.15799999999984,
+          354.5999999999999
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 1.1948845816776155,
+        "ci95": [
+          0.8963106885568699,
+          1.5121164969680831
+        ]
+      }
+    },
+    "without_attention minus without_reflection": {
+      "accuracy": {
+        "estimate": -0.020000000000000018,
+        "ci95": [
+          -0.18545454545454548,
+          0.14333333333333337
+        ]
+      },
+      "brier": {
+        "estimate": -0.05304355693333329,
+        "ci95": [
+          -0.186979303815,
+          0.08749958995818184
+        ]
+      },
+      "ece_10": {
+        "estimate": -0.01719466666666669,
+        "ci95": [
+          -0.17095236304347833,
+          0.12073611086956519
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 262.0799999999999,
+        "ci95": [
+          188.07899999999992,
+          339.92100000000005
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 1.1525135300308462,
+        "ci95": [
+          0.8130025224832355,
+          1.492751870843116
+        ]
+      }
+    },
+    "without_attention minus without_integration": {
+      "accuracy": {
+        "estimate": -0.04166666666666663,
+        "ci95": [
+          -0.21999999999999997,
+          0.125
+        ]
+      },
+      "brier": {
+        "estimate": -0.05555416458333334,
+        "ci95": [
+          -0.19121238573958332,
+          0.08470375614499999
+        ]
+      },
+      "ece_10": {
+        "estimate": -0.026212500000000027,
+        "ci95": [
+          -0.17940391249999998,
+          0.08972232500000002
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 258.44000000000005,
+        "ci95": [
+          184.79900000000018,
+          335.925
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 1.0226517017558217,
+        "ci95": [
+          0.6648612247710115,
+          1.377907733312575
+        ]
+      }
+    },
+    "without_stillness minus without_detachment": {
+      "accuracy": {
+        "estimate": -0.040000000000000036,
+        "ci95": [
+          -0.12000000000000005,
+          0.0
+        ]
+      },
+      "brier": {
+        "estimate": 0.06516874410863999,
+        "ci95": [
+          0.00014120960000002514,
+          0.16074330592591995
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.14186888000000003,
+        "ci95": [
+          0.000256000000000034,
+          0.25755620399999996
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 408.1199999999999,
+        "ci95": [
+          340.55999999999995,
+          481.8399999999997
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 1.5608187533076854,
+        "ci95": [
+          1.2265443238720761,
+          1.9267012774583414
+        ]
+      }
+    },
+    "without_stillness minus without_intuition": {
+      "accuracy": {
+        "estimate": 0.0,
+        "ci95": [
+          -0.12,
+          0.12
+        ]
+      },
+      "brier": {
+        "estimate": -0.012677083599999972,
+        "ci95": [
+          -0.12745145079999998,
+          0.10768067280000002
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.023612000000000022,
+        "ci95": [
+          -0.11518799999999998,
+          0.13252000000000003
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 212.92000000000007,
+        "ci95": [
+          143.92000000000007,
+          284.8030000000001
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 0.7940559183154257,
+        "ci95": [
+          0.46677076123189165,
+          1.1415175818211858
+        ]
+      }
+    },
+    "without_stillness minus without_reflection": {
+      "accuracy": {
+        "estimate": 0.0,
+        "ci95": [
+          -0.12,
+          0.12
+        ]
+      },
+      "brier": {
+        "estimate": -0.010830803599999994,
+        "ci95": [
+          -0.12625797711,
+          0.10936160821999999
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.041891999999999985,
+        "ci95": [
+          -0.10568,
+          0.15080210000000002
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 194.79999999999973,
+        "ci95": [
+          125.23499999999979,
+          267.7199999999998
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 0.7516848666686564,
+        "ci95": [
+          0.3897444008430461,
+          1.1280683056067211
+        ]
+      }
+    },
+    "without_stillness minus without_integration": {
+      "accuracy": {
+        "estimate": -0.021666666666666612,
+        "ci95": [
+          -0.1454545454545454,
+          0.09833333333333338
+        ]
+      },
+      "brier": {
+        "estimate": -0.013341411250000046,
+        "ci95": [
+          -0.13476063906295288,
+          0.10934462157291655
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.03287416666666665,
+        "ci95": [
+          -0.12935693750000002,
+          0.1364446454545454
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": 191.15999999999985,
+        "ci95": [
+          121.83900000000014,
+          263.8800000000001
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": 0.6218230383936318,
+        "ci95": [
+          0.2540749169681222,
+          0.996854293103097
+        ]
+      }
+    },
+    "without_detachment minus without_intuition": {
+      "accuracy": {
+        "estimate": 0.040000000000000036,
+        "ci95": [
+          -0.08000000000000007,
+          0.16000000000000003
+        ]
+      },
+      "brier": {
+        "estimate": -0.07784582770863996,
+        "ci95": [
+          -0.20619059432592,
+          0.034710487999999984
+        ]
+      },
+      "ece_10": {
+        "estimate": -0.11825688000000001,
+        "ci95": [
+          -0.23299241600000004,
+          0.012179999999999969
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": -195.19999999999982,
+        "ci95": [
+          -233.32000000000016,
+          -158.96000000000004
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": -0.7667628349922597,
+        "ci95": [
+          -0.9650559298335577,
+          -0.5834374293941074
+        ]
+      }
+    },
+    "without_detachment minus without_reflection": {
+      "accuracy": {
+        "estimate": 0.040000000000000036,
+        "ci95": [
+          -0.08000000000000007,
+          0.16000000000000003
+        ]
+      },
+      "brier": {
+        "estimate": -0.07599954770863998,
+        "ci95": [
+          -0.20406571515999603,
+          0.03669797759999999
+        ]
+      },
+      "ece_10": {
+        "estimate": -0.09997688000000005,
+        "ci95": [
+          -0.22211166000000002,
+          0.024037099999999985
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": -213.32000000000016,
+        "ci95": [
+          -260.3610000000001,
+          -169.11899999999991
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": -0.809133886639029,
+        "ci95": [
+          -1.065255604887847,
+          -0.5773367182088552
+        ]
+      }
+    },
+    "without_detachment minus without_integration": {
+      "accuracy": {
+        "estimate": 0.018333333333333424,
+        "ci95": [
+          -0.12521739130434778,
+          0.16000000000000003
+        ]
+      },
+      "brier": {
+        "estimate": -0.07851015535864003,
+        "ci95": [
+          -0.2122000046428779,
+          0.038556005648273765
+        ]
+      },
+      "ece_10": {
+        "estimate": -0.10899471333333338,
+        "ci95": [
+          -0.24163933999999995,
+          0.02072840235507233
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": -216.96000000000004,
+        "ci95": [
+          -262.96400000000006,
+          -173.6379999999999
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": -0.9389957149140535,
+        "ci95": [
+          -1.2083596764816904,
+          -0.6965220919551797
+        ]
+      }
+    },
+    "without_intuition minus without_reflection": {
+      "accuracy": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "brier": {
+        "estimate": 0.001846279999999978,
+        "ci95": [
+          0.0,
+          0.005538840000000045
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.018279999999999963,
+        "ci95": [
+          -0.008079999999999976,
+          0.05484
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": -18.120000000000346,
+        "ci95": [
+          -35.279999999999745,
+          -1.4400000000000546
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": -0.04237105164676924,
+        "ci95": [
+          -0.15419735546573057,
+          0.06756155315064784
+        ]
+      }
+    },
+    "without_intuition minus without_integration": {
+      "accuracy": {
+        "estimate": -0.021666666666666612,
+        "ci95": [
+          -0.0763636363636363,
+          0.0
+        ]
+      },
+      "brier": {
+        "estimate": -0.0006643276500000739,
+        "ci95": [
+          -0.01021813781954541,
+          0.0070034431127273065
+        ]
+      },
+      "ece_10": {
+        "estimate": 0.009262166666666627,
+        "ci95": [
+          -0.04400007771739128,
+          0.0275561636363636
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": -21.76000000000022,
+        "ci95": [
+          -38.440000000000055,
+          -5.480000000000018
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": -0.1722328799217938,
+        "ci95": [
+          -0.3054985808406488,
+          -0.049877772669307895
+        ]
+      }
+    },
+    "without_reflection minus without_integration": {
+      "accuracy": {
+        "estimate": -0.021666666666666612,
+        "ci95": [
+          -0.0763636363636363,
+          0.0
+        ]
+      },
+      "brier": {
+        "estimate": -0.002510607650000052,
+        "ci95": [
+          -0.012096270914525671,
+          0.005382156077391309
+        ]
+      },
+      "ece_10": {
+        "estimate": -0.009017833333333336,
+        "ci95": [
+          -0.07377573749999997,
+          0.02583465612648226
+        ]
+      },
+      "tokens_per_attempt": {
+        "estimate": -3.6399999999998727,
+        "ci95": [
+          -5.200000000000273,
+          -2.0399999999999636
+        ]
+      },
+      "seconds_per_attempt": {
+        "estimate": -0.12986182827502457,
+        "ci95": [
+          -0.17326914900401635,
+          -0.09244238718296403
+        ]
+      }
+    }
+  },
+  "summary": {
+    "scd": {
+      "accuracy_valid": 0.6,
+      "ece_10_valid": 0.28705200000000003,
+      "failures": 0,
+      "agentmeter": {
+        "currency": "USD",
+        "attempted_tasks": 25,
+        "successful_tasks": 25,
+        "failed_tasks": 0,
+        "cancelled_tasks": 0,
+        "unknown_tasks": 0,
+        "autonomous_completions": 25,
+        "escalated_tasks": 0,
+        "total_cost": "0",
+        "model_cost": "0",
+        "tool_cost": "0",
+        "retry_overhead_cost": "0",
+        "human_cost": "0",
+        "cost_per_attempted_task": "0",
+        "cost_per_successful_task": "0",
+        "success_rate": 1.0,
+        "autonomous_completion_rate": 1.0,
+        "human_escalation_rate": 0.0,
+        "average_model_calls": 7.0,
+        "average_tool_calls": 0.0,
+        "average_retries": 0.0,
+        "average_latency_seconds": 5.09869292347692,
+        "input_tokens": 100534,
+        "output_tokens": 9601,
+        "recorded_cost": "0",
+        "recorded_cost_by_category": {},
+        "measured_recorded_cost": "0",
+        "estimated_recorded_cost": "0"
+      },
+      "usage_complete": true,
+      "forecast_coverage": 1.0,
+      "brier_valid_forecasts": 0.3081928636,
+      "brier_failure_penalty": 0.3081928636000001,
+      "cost_per_valid_forecast_usd": "0"
+    },
+    "without_observer": {
+      "accuracy_valid": 0.32,
+      "ece_10_valid": 0.39918,
+      "failures": 0,
+      "agentmeter": {
+        "currency": "USD",
+        "attempted_tasks": 25,
+        "successful_tasks": 25,
+        "failed_tasks": 0,
+        "cancelled_tasks": 0,
+        "unknown_tasks": 0,
+        "autonomous_completions": 25,
+        "escalated_tasks": 0,
+        "total_cost": "0",
+        "model_cost": "0",
+        "tool_cost": "0",
+        "retry_overhead_cost": "0",
+        "human_cost": "0",
+        "cost_per_attempted_task": "0",
+        "cost_per_successful_task": "0",
+        "success_rate": 1.0,
+        "autonomous_completion_rate": 1.0,
+        "human_escalation_rate": 0.0,
+        "average_model_calls": 6.0,
+        "average_tool_calls": 0.0,
+        "average_retries": 0.0,
+        "average_latency_seconds": 3.247567038256675,
+        "input_tokens": 73323,
+        "output_tokens": 6713,
+        "recorded_cost": "0",
+        "recorded_cost_by_category": {},
+        "measured_recorded_cost": "0",
+        "estimated_recorded_cost": "0"
+      },
+      "usage_complete": true,
+      "forecast_coverage": 1.0,
+      "brier_valid_forecasts": 0.32933403400000005,
+      "brier_failure_penalty": 0.32933403400000005,
+      "cost_per_valid_forecast_usd": "0"
+    },
+    "without_attention": {
+      "accuracy_valid": 0.5,
+      "ece_10_valid": 0.31333333333333335,
+      "failures": 1,
+      "agentmeter": {
+        "currency": "USD",
+        "attempted_tasks": 25,
+        "successful_tasks": 24,
+        "failed_tasks": 1,
+        "cancelled_tasks": 0,
+        "unknown_tasks": 0,
+        "autonomous_completions": 24,
+        "escalated_tasks": 0,
+        "total_cost": "0",
+        "model_cost": "0",
+        "tool_cost": "0",
+        "retry_overhead_cost": "0",
+        "human_cost": "0",
+        "cost_per_attempted_task": "0",
+        "cost_per_successful_task": "0",
+        "success_rate": 0.96,
+        "autonomous_completion_rate": 0.96,
+        "human_escalation_rate": 0.0,
+        "average_model_calls": 6.0,
+        "average_tool_calls": 0.0,
+        "average_retries": 0.0,
+        "average_latency_seconds": 4.971145696695894,
+        "input_tokens": 86383,
+        "output_tokens": 10340,
+        "recorded_cost": "0",
+        "recorded_cost_by_category": {},
+        "measured_recorded_cost": "0",
+        "estimated_recorded_cost": "0"
+      },
+      "usage_complete": true,
+      "forecast_coverage": 0.96,
+      "brier_valid_forecasts": 0.2872284166666667,
+      "brier_failure_penalty": 0.31573927999999996,
+      "cost_per_valid_forecast_usd": "0"
+    },
+    "without_stillness": {
+      "accuracy_valid": 0.52,
+      "ece_10_valid": 0.37242000000000003,
+      "failures": 0,
+      "agentmeter": {
+        "currency": "USD",
+        "attempted_tasks": 25,
+        "successful_tasks": 25,
+        "failed_tasks": 0,
+        "cancelled_tasks": 0,
+        "unknown_tasks": 0,
+        "autonomous_completions": 25,
+        "escalated_tasks": 0,
+        "total_cost": "0",
+        "model_cost": "0",
+        "tool_cost": "0",
+        "retry_overhead_cost": "0",
+        "human_cost": "0",
+        "cost_per_attempted_task": "0",
+        "cost_per_successful_task": "0",
+        "success_rate": 1.0,
+        "autonomous_completion_rate": 1.0,
+        "human_escalation_rate": 0.0,
+        "average_model_calls": 6.0,
+        "average_tool_calls": 0.0,
+        "average_retries": 0.0,
+        "average_latency_seconds": 4.570317033333704,
+        "input_tokens": 85344,
+        "output_tokens": 9697,
+        "recorded_cost": "0",
+        "recorded_cost_by_category": {},
+        "measured_recorded_cost": "0",
+        "estimated_recorded_cost": "0"
+      },
+      "usage_complete": true,
+      "forecast_coverage": 1.0,
+      "brier_valid_forecasts": 0.32944117,
+      "brier_failure_penalty": 0.32944117000000006,
+      "cost_per_valid_forecast_usd": "0"
+    },
+    "without_detachment": {
+      "accuracy_valid": 0.56,
+      "ece_10_valid": 0.23055112,
+      "failures": 0,
+      "agentmeter": {
+        "currency": "USD",
+        "attempted_tasks": 25,
+        "successful_tasks": 25,
+        "failed_tasks": 0,
+        "cancelled_tasks": 0,
+        "unknown_tasks": 0,
+        "autonomous_completions": 25,
+        "escalated_tasks": 0,
+        "total_cost": "0",
+        "model_cost": "0",
+        "tool_cost": "0",
+        "retry_overhead_cost": "0",
+        "human_cost": "0",
+        "cost_per_attempted_task": "0",
+        "cost_per_successful_task": "0",
+        "success_rate": 1.0,
+        "autonomous_completion_rate": 1.0,
+        "human_escalation_rate": 0.0,
+        "average_model_calls": 6.0,
+        "average_tool_calls": 0.0,
+        "average_retries": 0.0,
+        "average_latency_seconds": 3.0094982800260186,
+        "input_tokens": 78244,
+        "output_tokens": 6594,
+        "recorded_cost": "0",
+        "recorded_cost_by_category": {},
+        "measured_recorded_cost": "0",
+        "estimated_recorded_cost": "0"
+      },
+      "usage_complete": true,
+      "forecast_coverage": 1.0,
+      "brier_valid_forecasts": 0.26427242589136,
+      "brier_failure_penalty": 0.26427242589136,
+      "cost_per_valid_forecast_usd": "0"
+    },
+    "without_intuition": {
+      "accuracy_valid": 0.52,
+      "ece_10_valid": 0.348808,
+      "failures": 0,
+      "agentmeter": {
+        "currency": "USD",
+        "attempted_tasks": 25,
+        "successful_tasks": 25,
+        "failed_tasks": 0,
+        "cancelled_tasks": 0,
+        "unknown_tasks": 0,
+        "autonomous_completions": 25,
+        "escalated_tasks": 0,
+        "total_cost": "0",
+        "model_cost": "0",
+        "tool_cost": "0",
+        "retry_overhead_cost": "0",
+        "human_cost": "0",
+        "cost_per_attempted_task": "0",
+        "cost_per_successful_task": "0",
+        "success_rate": 1.0,
+        "autonomous_completion_rate": 1.0,
+        "human_escalation_rate": 0.0,
+        "average_model_calls": 6.0,
+        "average_tool_calls": 0.0,
+        "average_retries": 0.0,
+        "average_latency_seconds": 3.7762611150182783,
+        "input_tokens": 81311,
+        "output_tokens": 8407,
+        "recorded_cost": "0",
+        "recorded_cost_by_category": {},
+        "measured_recorded_cost": "0",
+        "estimated_recorded_cost": "0"
+      },
+      "usage_complete": true,
+      "forecast_coverage": 1.0,
+      "brier_valid_forecasts": 0.3421182536,
+      "brier_failure_penalty": 0.34211825360000003,
+      "cost_per_valid_forecast_usd": "0"
+    },
+    "without_reflection": {
+      "accuracy_valid": 0.52,
+      "ece_10_valid": 0.330528,
+      "failures": 0,
+      "agentmeter": {
+        "currency": "USD",
+        "attempted_tasks": 25,
+        "successful_tasks": 25,
+        "failed_tasks": 0,
+        "cancelled_tasks": 0,
+        "unknown_tasks": 0,
+        "autonomous_completions": 25,
+        "escalated_tasks": 0,
+        "total_cost": "0",
+        "model_cost": "0",
+        "tool_cost": "0",
+        "retry_overhead_cost": "0",
+        "human_cost": "0",
+        "cost_per_attempted_task": "0",
+        "cost_per_successful_task": "0",
+        "success_rate": 1.0,
+        "autonomous_completion_rate": 1.0,
+        "human_escalation_rate": 0.0,
+        "average_model_calls": 6.0,
+        "average_tool_calls": 0.0,
+        "average_retries": 0.0,
+        "average_latency_seconds": 3.8186321666650476,
+        "input_tokens": 81532,
+        "output_tokens": 8639,
+        "recorded_cost": "0",
+        "recorded_cost_by_category": {},
+        "measured_recorded_cost": "0",
+        "estimated_recorded_cost": "0"
+      },
+      "usage_complete": true,
+      "forecast_coverage": 1.0,
+      "brier_valid_forecasts": 0.3402719736,
+      "brier_failure_penalty": 0.3402719736,
+      "cost_per_valid_forecast_usd": "0"
+    },
+    "without_integration": {
+      "accuracy_valid": 0.5416666666666666,
+      "ece_10_valid": 0.3395458333333334,
+      "failures": 1,
+      "agentmeter": {
+        "currency": "USD",
+        "attempted_tasks": 25,
+        "successful_tasks": 24,
+        "failed_tasks": 1,
+        "cancelled_tasks": 0,
+        "unknown_tasks": 0,
+        "autonomous_completions": 24,
+        "escalated_tasks": 0,
+        "total_cost": "0",
+        "model_cost": "0",
+        "tool_cost": "0",
+        "retry_overhead_cost": "0",
+        "human_cost": "0",
+        "cost_per_attempted_task": "0",
+        "cost_per_successful_task": "0",
+        "success_rate": 0.96,
+        "autonomous_completion_rate": 0.96,
+        "human_escalation_rate": 0.0,
+        "average_model_calls": 6.0,
+        "average_tool_calls": 0.0,
+        "average_retries": 0.0,
+        "average_latency_seconds": 3.948493994940072,
+        "input_tokens": 81607,
+        "output_tokens": 8655,
+        "recorded_cost": "0",
+        "recorded_cost_by_category": {},
+        "measured_recorded_cost": "0",
+        "estimated_recorded_cost": "0"
+      },
+      "usage_complete": true,
+      "forecast_coverage": 0.96,
+      "brier_valid_forecasts": 0.34278258125000005,
+      "brier_failure_penalty": 0.3690712780000001,
+      "cost_per_valid_forecast_usd": "0"
+    }
+  }
+}

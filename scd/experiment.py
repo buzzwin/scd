@@ -11,7 +11,8 @@ from agentmeter import AgentMeter
 from .benchmark import dataset
 from .metering import compare
 from .providers import OpenAI, Ollama
-from .runtime import PLANS
+from .runtime import ABLATIONS, PLANS, limits
+from .reference import SyntheticModel, reference
 
 
 def cases_for(args):
@@ -37,7 +38,9 @@ def main(argv=None):
     source.add_argument("--cases", type=int, default=1)
     parser.add_argument("--seed", type=int, default=707)
     parser.add_argument("--budget", type=int, default=1400)
+    parser.add_argument("--ablate", action="store_true", help="full SCD and seven single-stage removals")
     args = parser.parse_args(argv)
+    plans = ABLATIONS if args.ablate else PLANS
     if args.budget < 64 * max(map(len, PLANS.values())):
         parser.error("budget must allow 64 tokens per stage")
     try:
@@ -51,6 +54,8 @@ def main(argv=None):
     if not cases:
         parser.error("At least one case required")
 
+    ref = reference(args.seed) if args.input is None else None
+    model = SyntheticModel(provider, ref) if ref else provider
     run_id = uuid4().hex
     digest = hashlib.sha256()
     for path in sorted(Path(__file__).parent.glob("*.py")):
@@ -59,9 +64,10 @@ def main(argv=None):
         def write(kind, **fields):
             print(json.dumps(dict(run_id=run_id, kind=kind, **fields)), file=stream, flush=True)
 
-        write("config", schema=1, source_sha256=digest.hexdigest(), provider=args.provider,
+        write("config", reference=ref, schema=1, source_sha256=digest.hexdigest(), provider=args.provider,
               model=provider.model, input_usd_per_m=str(provider.input_rate),
-              output_usd_per_m=str(provider.output_rate), budget=args.budget, plans=PLANS,
+              output_usd_per_m=str(provider.output_rate), budget=args.budget, plans=plans,
+              caps={arm: limits(arm, args.budget) for arm in plans},
               synthetic=args.input is None, seed=None if args.input else args.seed,
               cases=len(cases), dataset_sha256=hashlib.sha256(json.dumps(cases).encode()).hexdigest())
 
@@ -71,7 +77,7 @@ def main(argv=None):
                   error_type=attempt.error_type, usage_complete=attempt.usage_complete,
                   agentmeter=attempt.record.to_dict())
 
-        report = compare(provider, cases, AgentMeter(), args.budget, on_attempt=save)
+        report = compare(model, cases, AgentMeter(), args.budget, on_attempt=save, plans=plans)
         write("summary", arms=report)
         print(json.dumps(report, indent=2))
 

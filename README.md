@@ -120,3 +120,37 @@ if any draw lacks a defined value. Small samples and sparsely filled bins
 can make ECE estimates and bootstrap intervals unreliable.
 
 See the [100-case Ollama comparison](results/ollama-100/README.md).
+
+### Synthetic reference and paired reruns
+
+Synthetic model runs now include historical context from 10,000 independent
+synthetic observations (seed 2026, or 2027 if the test seed has absolute
+value 2026). Each stage sees the same overall event rate, normalized feature
+definitions, and marginal rates below and above the midpoint of each signal.
+The simulator identifies benign alerts as noise. None of this historical
+context is supplied to external `--input` runs. Predictions are raw model
+outputs. The final stage in multi-stage runs receives up to 64 tokens
+reallocated from the shared budget to help finish its JSON.
+
+To compare a new synthetic run with a previous one using matching cases,
+model, provider, plans and budget, from the repository root run
+
+```sh
+python -m scripts.compare_runs results/ollama-100/ollama-100.jsonl rerun.jsonl > comparison.json
+```
+
+Differences are rerun minus previous. Bootstrap draws preserve case pairing.
+Each run's headline scores use its own valid forecasts. The report also
+scores the subset valid on both runs and includes zero-risk and constant
+historical-risk baselines.
+
+### SCD stage ablations
+
+Pass `--ablate` to run full SCD and seven variants, each omitting one
+stage. This replaces the default three arms. The budget specifies full
+SCD's total output allowance. Surviving roles keep their existing caps.
+Removing integration moves only the output-format requirement to reflection.
+Each JSONL config includes the actual role sequences and per-role caps.
+
+See the [25-case live comparison](results/ablation-25/README.md) for the
+commands, paired uncertainty intervals and limitations.
